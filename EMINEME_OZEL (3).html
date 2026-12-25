@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#8b5cf6">
+<title>EMİNEME ÖZEL</title>
+<style>
+:root{--ink:#49245e;--pink:#ffb6d5;--rose:#ec79b5;--lav:#cbbaff;--gold:#ffdf80}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:linear-gradient(145deg,#ffe4f1,#e8ddff 52%,#fff0c9);min-height:100vh}
+header{padding:24px 16px 18px;text-align:center;background:linear-gradient(120deg,#9b5de5,#ed6cab);color:white;border-radius:0 0 28px 28px;box-shadow:0 8px 25px #9b59b655}
+h1{font-family:Georgia,serif;margin:0;font-size:clamp(29px,8vw,42px);text-shadow:0 2px 6px #66339955}header p{margin:7px 0 0;font-size:13px}
+.wrap{max-width:760px;margin:auto;padding:14px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.stat,.panel{background:#ffffffdf;border:1px solid white;border-radius:18px;padding:13px;box-shadow:0 5px 18px #8d5ca51a}
+.stat{text-align:center;font-weight:800}.stat span{display:block;font-size:21px}.stat small{font-size:11px;opacity:.75}
+.scene{position:relative;overflow:hidden;border-radius:24px;min-height:265px;padding:20px 14px;background:linear-gradient(#b8d7ff 0 52%,#9fe4b0 52%);border:3px solid white;box-shadow:0 8px 24px #744c9b30;text-align:center}
+.sun{position:absolute;right:24px;top:17px;font-size:36px}.cloud{position:absolute;left:15px;top:26px;font-size:35px}
+.castle{font-size:105px;line-height:1.35;filter:drop-shadow(0 6px 3px #714d8850);position:relative;z-index:1}
+.scene .ground{position:absolute;bottom:0;left:0;right:0;height:35%;background:linear-gradient(90deg,#7bd79a,#a8efaa);border-radius:50% 50% 0 0}
+.scene .caption{position:relative;z-index:2;font-weight:800;color:#53306d;text-shadow:0 1px white}
+.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:12px 0}
+button{border:0;border-radius:14px;padding:12px 10px;font-weight:800;font-size:14px;color:#542b70;background:linear-gradient(135deg,#ffd3e8,#d9c8ff);box-shadow:0 3px 0 #b88acb;cursor:pointer}
+button:active{transform:translateY(2px);box-shadow:0 1px 0 #b88acb}button.primary{background:linear-gradient(135deg,#ff9ecb,#c9a9ff);color:white;text-shadow:0 1px 3px #8a4c9d}
+.panel{margin:12px 0}.panel h2{font:bold 19px Georgia,serif;margin:0 0 10px}
+.items{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.item{background:#fff5fb;border:1px solid #f4cce2;border-radius:14px;padding:10px;text-align:center}.item b{display:block;font-size:27px}.item small{display:block;margin:4px 0 8px}.item button{width:100%;padding:9px;font-size:12px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row input{flex:1;min-width:0;padding:12px;border:1px solid #dfc5ef;border-radius:12px;font-size:14px}
+.note{font-size:12px;line-height:1.5;color:#704d83}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#51266c;color:white;padding:11px 16px;border-radius:20px;box-shadow:0 5px 20px #0003;display:none;max-width:90%;z-index:5}
+footer{text-align:center;padding:18px;font-size:11px;color:#805c91}
+@media(min-width:600px){.items{grid-template-columns:repeat(3,1fr)}.actions{grid-template-columns:repeat(4,1fr)}}
+</style></head>
+<body>
+<header><h1>👑 EMİNEME ÖZEL 👑</h1><p>Prenseslerin büyülü dünyasına hoş geldin! ✨</p></header>
+<main class="wrap">
+<div class="stats">
+ <div class="stat"><span id="coins">💰 120</span><small>ALTIN</small></div>
+ <div class="stat"><span id="gems">💎 5</span><small>ELMAS</small></div>
+ <div class="stat"><span id="visits">👣 0</span><small>ZİYARET</small></div>
+</div>
+<section class="scene"><div class="sun">☀️</div><div class="cloud">☁️</div><div class="castle" id="castle">🏰</div><div class="ground"></div><div class="caption" id="levelname">Pembe Rüya Sarayı · Seviye 1</div></section>
+<div class="actions">
+<button class="primary" onclick="daily()">🎁 Günlük ödül</button>
+<button onclick="visit()">🚪 Evi ziyaret et</button>
+<button onclick="share()">🔗 Davet linkim</button>
+<button onclick="renameHome()">✍️ Evime isim ver</button>
+</div>
+<section class="panel"><h2>🌷 Bahçeni ve sarayını geliştir</h2><div class="items" id="shop"></div></section>
+<section class="panel"><h2>💌 Ziyaretçi defteri</h2><p id="visitorText" class="note">Henüz ziyaretçi yok. Davet linkini paylaşarak arkadaşlarını çağır!</p><div class="row"><input id="guestName" maxlength="18" placeholder="Ziyaretçi adın"><button class="primary" onclick="leaveGift()">🎀 Hediye bırak</button></div></section>
+<section class="panel"><h2>🔗 Sana özel davet bağlantısı</h2><div class="row"><input id="invite" readonly><button onclick="share()">Kopyala</button></div><p class="note">Bu sürüm deneme sürümüdür: oyun ilerlemesi bu cihazın tarayıcısında saklanır. Ziyaretçi defteri de aynı cihazda çalışan örnek sistemdir. Farklı telefonlardan gerçek ziyaretçi sayımı ve ortak kayıt için çevrimiçi veritabanı kurulmalıdır. Altın ve elmaslar tamamen sanaldır; gerçek para değildir.</p></section>
+</main><footer>Bir prensesin hayali, kendi elleriyle büyür. 💗</footer><div class="toast" id="toast"></div>
+<script>
+const defaults={coins:120,gems:5,visits:0,level:1,items:[],lastDaily:"",home:"Pembe Rüya Sarayı",messages:[]};
+let s;try{s={...defaults,...JSON.parse(localStorage.getItem("emine-game-save")||"{}")}}catch(e){s={...defaults}}
+const catalog=[
+{id:"flowers",name:"Renkli çiçekler",emoji:"🌸",cost:30,desc:"Bahçene çiçek ekle"},
+{id:"fountain",name:"Kristal çeşme",emoji:"⛲",cost:80,desc:"Işıltılı bir çeşme"},
+{id:"swing",name:"Prenses salıncağı",emoji:"🎠",cost:100,desc:"Bahçede keyif köşesi"},
+{id:"pool",name:"Pembe havuz",emoji:"🩷",cost:150,desc:"Serinleme zamanı"},
+{id:"rose",name:"Gül kemeri",emoji:"🌹",cost:180,desc:"Masalsı giriş"},
+{id:"unicorn",name:"Tek boynuzlu at",emoji:"🦄",cost:250,desc:"Sarayın büyülü dostu"},
+{id:"room",name:"Kraliyet odası",emoji:"🛏️",cost:200,desc:"Yeni bir oda aç"},
+{id:"crown",name:"Altın taç",emoji:"👑",cost:300,desc:"Prenses tacı"}
+];
+function save(){localStorage.setItem("emine-game-save",JSON.stringify(s));render()}
+function say(t){let x=document.getElementById("toast");x.textContent=t;x.style.display="block";setTimeout(()=>x.style.display="none",2400)}
+function render(){
+ document.getElementById("coins").textContent="💰 "+s.coins;document.getElementById("gems").textContent="💎 "+s.gems;document.getElementById("visits").textContent="👣 "+s.visits;
+ document.getElementById("levelname").textContent=s.home+" · Seviye "+s.level;
+ document.getElementById("castle").textContent=s.items.includes("crown")?"👑🏰":s.items.includes("room")?"🏯":"🏰";
+ document.getElementById("visitorText").textContent=s.messages.length?s.messages.slice(-4).reverse().join(" • "):"Henüz ziyaretçi yok. Davet linkini paylaşarak arkadaşlarını çağır!";
+ document.getElementById("invite").value=location.href.split("?")[0]+"?home="+encodeURIComponent(s.home);
+ document.getElementById("shop").innerHTML=catalog.map(i=>`<div class="item"><b>${i.emoji}</b><strong>${i.name}</strong><small>${i.desc} · ${i.cost} altın</small><button ${s.items.includes(i.id)?"disabled":""} onclick="buy('${i.id}')">${s.items.includes(i.id)?"Alındı ✓":"Satın al"}</button></div>`).join("");
+}
+function buy(id){let i=catalog.find(x=>x.id===id);if(!i||s.items.includes(id))return;if(s.coins<i.cost){say("Yeterli altının yok. Günlük ödülünü al!");return}s.coins-=i.cost;s.items.push(id);s.level=1+Math.floor(s.items.length/2);say(i.name+" sarayına eklendi! ✨");save()}
+function daily(){let d=new Date().toDateString();if(s.lastDaily===d){say("Bugünkü ödülünü zaten aldın. Yarın tekrar gel!");return}s.lastDaily=d;s.coins+=50;s.gems+=1;say("50 altın ve 1 elmas kazandın! 💎");save()}
+function visit(){s.visits++;s.coins+=10;say("Sarayını ziyaret ettin! 10 altın kazandın.");save()}
+function leaveGift(){let n=document.getElementById("guestName").value.trim()||"Bir arkadaş";s.messages.push(n+" sana 🌷 bıraktı");s.coins+=15;s.gems+=1;document.getElementById("guestName").value="";say(n+" için teşekkürler! 15 altın ve 1 elmas.");save()}
+function renameHome(){let n=prompt("Sarayının yeni adı:",s.home);if(n&&n.trim()){s.home=n.trim().slice(0,32);save();say("Sarayının adı değişti! 💗")}}
+async function share(){let url=document.getElementById("invite").value;try{if(navigator.share){await navigator.share({title:"EMİNEME ÖZEL",text:"Benim prenses sarayımı ziyaret et!",url})}else{await navigator.clipboard.writeText(url);say("Davet bağlantısı kopyalandı!")} }catch(e){try{await navigator.clipboard.writeText(url);say("Bağlantı kopyalandı!")}catch(_){say("Bağlantıyı kutudan seçip kopyalayabilirsin.")}}}
+const params=new URLSearchParams(location.search);if(params.get("home")){s.visits++;s.coins+=10;s.messages.push("Bir ziyaretçi sarayını gezdi 🌸");save()}else render();
+</script></body></html>
